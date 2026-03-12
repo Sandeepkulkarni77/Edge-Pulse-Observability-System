@@ -11,6 +11,7 @@ REQUEST_COUNT = Counter("sensor_requests_total", "Total sensor requests")
 CPU_SPIKE = Gauge("sensor_cpu_spike", "Simulated CPU spike state")
 PROCESS_LATENCY = Histogram("sensor_processing_latency_seconds", "Processing time")
 
+
 @app.route("/metrics")
 def metrics():
     start = time.time()
@@ -24,13 +25,16 @@ def metrics():
     CPU_SPIKE.set(random.randint(0, 1))
     REQUEST_COUNT.inc()
 
-    return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
+    # Force correct Prometheus content type
+    return Response(generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
+
 
 @app.route("/sensor")
 def sensor():
     if random.random() < 0.2:
         return jsonify({"data": data_blob})
     return jsonify({"status": "ok"})
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
