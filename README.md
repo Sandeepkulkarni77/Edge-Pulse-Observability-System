@@ -81,6 +81,12 @@ Prometheus was added as a data source in Grafana using, a sample query was execu
 
 <img width="1296" height="782" alt="Screenshot 2026-03-13 192723" src="https://github.com/user-attachments/assets/f7fee8a1-776d-4c16-89fd-dbeef2b58fef" />
 
+Why Prometheus?
+As mentioned in the assignment requirements, a justification for the monitoring tool choice was needed. I chose Prometheus because it is a widely adopted monitoring system in cloud-native environments. It integrates well with containerized services and provides built-in optimizations such as configurable scrape intervals, short retention periods, and WAL compression to help reduce memory usage.
+
+Why Grafana?
+I chose Grafana as the visualization layer because it integrates seamlessly with Prometheus and provides an efficient way to visualize metrics through dashboards. It allows easy monitoring of CPU usage, memory usage, and scrape metrics while keeping the visualization layer lightweight.
+
 ## Step 6: Resource Optimization
 
 To meet the device constraints (≤300 MB total memory), memory limits were applied to each service in the Docker Compose configuration.
