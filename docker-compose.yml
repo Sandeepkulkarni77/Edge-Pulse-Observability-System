@@ -1,5 +1,7 @@
 version: "3.8"
+
 services:
+
   sensor-service:
     build: ./app
     ports:
@@ -14,9 +16,6 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--web.enable-lifecycle"
-      - "--storage.tsdb.retention.time=48h"
-      - "--storage.tsdb.path=/prometheus"
     restart: always
 
   grafana:
