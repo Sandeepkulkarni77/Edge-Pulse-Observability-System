@@ -1,10 +1,7 @@
 import time
 import random
-from flask import Flask, jsonify
-from prometheus_client import Counter, Gauge, Histogram
-from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
-from prometheus_client import CollectorRegistry
-from flask import Response
+from flask import Flask, jsonify, Response
+from prometheus_client import Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
 app = Flask(__name__)
 
@@ -17,6 +14,11 @@ PROCESS_LATENCY = Histogram("sensor_processing_latency_seconds", "Processing tim
 
 @app.route("/metrics")
 def metrics():
+    return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
+
+
+@app.route("/sensor")
+def sensor():
     start = time.time()
 
     for _ in range(2000000):
@@ -28,13 +30,9 @@ def metrics():
     CPU_SPIKE.set(random.randint(0, 1))
     REQUEST_COUNT.inc()
 
-    return Response(generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
-
-
-@app.route("/sensor")
-def sensor():
     if random.random() < 0.2:
-        return jsonify({"data": data_blob})
+        return jsonify({"data": temp_data})
+
     return jsonify({"status": "ok"})
 
 
