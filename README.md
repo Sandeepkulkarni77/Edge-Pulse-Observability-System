@@ -124,7 +124,7 @@ services:
 
 ```
 
-## Performance Budget Report
+## Step 7: Performance Budget Report
 
 ### Memory Usage (Before vs After)
 
