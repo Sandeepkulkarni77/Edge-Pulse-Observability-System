@@ -96,8 +96,6 @@ This ensures the observability stack remains lightweight and suitable for resour
 ### Memory Limits Configuration
 
 To keep the observability stack lightweight, memory limits were configured for each service.
-
-```yaml
 services:
   sensor-service:
     mem_limit: 80m
@@ -110,4 +108,32 @@ services:
   grafana:
     mem_limit: 120m
     memswap_limit: 120m
+
+
+## Benefits of Resource Optimization
+
+Optimizing the application and applying memory limits provides several advantages:
+
+- **Reduced Resource Usage** – Removing unnecessary CPU loops and large memory allocations ensures the application consumes minimal system resources.
+- **Stable Metrics Collection** – A lightweight service responds faster to Prometheus scrape requests, preventing timeouts and scrape failures.
+- **Improved System Reliability** – Limiting container memory prevents resource exhaustion and ensures the monitoring stack runs smoothly.
+- **Better Suitability for Edge Devices** – Since the assignment simulates a resource-constrained environment, optimizing memory usage ensures the observability stack can run on devices with limited resources.
+- **Efficient Monitoring** – Prometheus and Grafana can collect and visualize metrics without affecting the performance of the application.
+
+These optimizations ensure that the monitoring stack remains efficient while still providing full observability of the sensor service.
+
+## Conclusion
+
+In this assignment, a lightweight observability stack was successfully implemented for a Python-based sensor service.
+
+The application was containerized using Docker and deployed alongside Prometheus and Grafana using Docker Compose. Prometheus was configured to scrape metrics from the service, while Grafana was used to visualize these metrics through queries and graphs.
+
+The system was also optimized to operate within resource constraints by reducing unnecessary processing and applying memory limits to each container. This ensures that the monitoring stack remains stable and efficient even in environments with limited system resources.
+
+Overall, the final setup demonstrates how Docker, Prometheus, and Grafana can be combined to build a scalable and efficient monitoring solution for applications running in constrained environments.
+
+
+
+
+
 
