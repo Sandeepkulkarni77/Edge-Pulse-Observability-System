@@ -97,7 +97,10 @@ This ensures the observability stack remains lightweight and suitable for resour
 
 To keep the observability stack lightweight, memory limits were configured for each service.
 services:
-  sensor-service:
+
+```yaml
+
+ sensor-service:
     mem_limit: 80m
     memswap_limit: 80m
 
@@ -108,6 +111,8 @@ services:
   grafana:
     mem_limit: 120m
     memswap_limit: 120m
+
+```
 
 
 ## Benefits of Resource Optimization
