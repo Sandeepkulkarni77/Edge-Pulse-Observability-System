@@ -1,7 +1,7 @@
 import time
 import random
-from flask import Flask, jsonify
-from prometheus_client import Counter, Gauge, Histogram, generate_latest
+from flask import Flask, jsonify, Response
+from prometheus_client import Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
 app = Flask(__name__)
 
@@ -25,7 +25,7 @@ def metrics():
     CPU_SPIKE.set(random.randint(0, 1))
     REQUEST_COUNT.inc()
 
-    return generate_latest()
+    return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
 
 @app.route("/sensor")
