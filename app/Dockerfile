@@ -1,11 +1,7 @@
-FROM python:3.10
+FROM python:3.10-slim
 
-WORKDIR /app
+RUN pip install flask prometheus_client
 
-COPY ../requirements.txt .
-
-RUN pip install -r requirements.txt
-
-COPY . .
+COPY sensor_service.py /sensor_service.py
 
 CMD ["python", "sensor_service.py"]
