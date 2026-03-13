@@ -124,6 +124,67 @@ services:
 
 ```
 
+## Performance Budget Report
+
+### Memory Usage (Before vs After)
+
+Before optimization, the application contained inefficient logic that caused unnecessary CPU and memory usage. Large memory allocations and artificial CPU loops were present in the Python service, which could lead to higher resource consumption.
+
+After optimization, these inefficiencies were removed and container memory limits were applied in the Docker Compose configuration:
+
+- sensor-service → 80 MB  
+- prometheus → 100 MB  
+- grafana → 120 MB  
+
+This ensures the entire observability stack runs within the **300 MB memory constraint** required by the assignment.
+
+---
+
+### Identified Bottlenecks in the Python Service
+
+The original Python service contained several inefficiencies:
+
+1. A CPU-intensive loop that consumed processing time without performing useful work.
+2. Large temporary memory allocations using a 5 MB data blob.
+3. Large response payloads returned from the `/sensor` endpoint.
+
+These issues could cause CPU spikes, memory spikes, and slower response times for Prometheus scraping.
+
+The optimized version removes these inefficiencies to improve performance and stability.
+
+---
+
+### Observability Design Decisions
+
+Prometheus was selected as the metrics collection system because it is widely used in cloud-native environments and integrates easily with containerized applications.
+
+Grafana was used as the visualization layer to provide dashboards for monitoring application metrics such as request counts, latency, and simulated CPU spikes.
+
+This combination allows efficient monitoring while keeping the observability stack lightweight.
+
+---
+
+### Custom Metrics and Reasoning
+
+The Python service exposes the following metrics:
+
+- `sensor_requests_total` – tracks the number of sensor requests
+- `sensor_cpu_spike` – simulates CPU spike conditions
+- `sensor_processing_latency_seconds` – measures processing latency
+
+These metrics help monitor application behavior and detect performance issues such as increased latency or abnormal CPU activity.
+
+---
+
+### Improvement With One More Week
+
+If given additional time, further improvements could include:
+
+- implementing Prometheus alerting rules for abnormal metrics
+- performing load testing to analyze system behavior under higher traffic
+- adding more detailed custom metrics for deeper observability
+- further optimizing the Python service to simulate realistic edge-device workloads
+
 
 ## Benefits of Resource Optimization
 
