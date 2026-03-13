@@ -1,7 +1,7 @@
 import time
 import random
 from flask import Flask, jsonify, Response
-from prometheus_client import Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import Counter, Gauge, Histogram, generate_latest
 
 app = Flask(__name__)
 
@@ -11,8 +11,10 @@ data_blob = "X" * 5_000_000
 # Prometheus metrics
 REQUEST_COUNT = Counter("sensor_requests_total", "Total sensor requests")
 CPU_SPIKE = Gauge("sensor_cpu_spike", "Simulated CPU spike state")
-PROCESS_LATENCY = Histogram("sensor_processing_latency_seconds", "Processing time")
-
+PROCESS_LATENCY = Histogram(
+    "sensor_processing_latency_seconds",
+    "Processing time"
+)
 
 @app.route("/metrics")
 def metrics():
@@ -29,8 +31,8 @@ def metrics():
     CPU_SPIKE.set(random.randint(0, 1))
     REQUEST_COUNT.inc()
 
-    # Correct Prometheus response
-    return Response(generate_latest(), content_type=CONTENT_TYPE_LATEST)
+    # Force correct Prometheus content-type
+    return Response(generate_latest(), mimetype="text/plain")
 
 
 @app.route("/sensor")
