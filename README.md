@@ -77,7 +77,7 @@ curl http://localhost:8000/metrics
 
 Grafana was integrated with Prometheus to visualize the metrics collected from the sensor service.
 
-Prometheus was added as a data source in Grafana using, a sample query was executed to visualize metrics:sensor_requests_total
+Prometheus was added as a data source in Grafana, and a sample query (sensor_requests_total) was executed to visualize the collected metrics
 
 <img width="1296" height="782" alt="Screenshot 2026-03-13 192723" src="https://github.com/user-attachments/assets/f7fee8a1-776d-4c16-89fd-dbeef2b58fef" />
 
@@ -183,8 +183,7 @@ The Python service exposes the following metrics:
 - `sensor_cpu_spike` – simulates CPU spike conditions
 - `sensor_processing_latency_seconds` – measures processing latency
 
-These metrics help monitor application behavior and detect performance issues such as increased latency or abnormal CPU activity.
-
+A Counter metric (sensor_requests_total) was used to track request volume and detect failures. A Gauge (sensor_cpu_spike) was used to simulate fluctuating system conditions. A Histogram (sensor_processing_latency_seconds) was used to measure request latency distribution. These metrics provide insights into system reliability, performance, and behavior under load.
 ---
 
 ### Improvement With One More Week
