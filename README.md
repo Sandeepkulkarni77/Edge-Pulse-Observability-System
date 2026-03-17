@@ -137,7 +137,7 @@ The original Python service contained several inefficiencies:
 
 1. A CPU-intensive loop that consumed processing time without performing useful work.
 2. Large temporary memory allocations using a 5 MB data blob.
-3. Large response payloads returned from the `/sensor` endpoint.
+3. Inefficient processing and response generation in the `/metrics` endpoint, leading to slower scrape times and potential timeouts.
 
 These issues could cause CPU spikes, memory spikes, and slower response times for Prometheus scraping.
 
