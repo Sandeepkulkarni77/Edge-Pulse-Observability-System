@@ -147,11 +147,31 @@ The optimized version removes these inefficiencies to improve performance and st
 
 ### Observability Design Decisions
 
-Prometheus was selected as the metrics collection system because it is widely used in cloud-native environments and integrates easily with containerized applications.
+Prometheus
+1. Industry-standard & reliability
 
-Grafana was used as the visualization layer to provide dashboards for monitoring application metrics such as request counts, latency, and simulated CPU spikes.
+Prometheus was chosen because it is a widely adopted and reliable metrics collection system in cloud-native environments.
+It integrates seamlessly with containerized applications and supports pull-based monitoring.
+This makes it a strong and stable choice for collecting metrics from the Python service.
 
-This combination allows efficient monitoring while keeping the observability stack lightweight.
+2. Efficient under constraints
+
+Prometheus can be optimized for low-resource environments by adjusting scrape interval, timeout, and retention.
+In this setup, configurations were tuned to reduce data ingestion and memory usage.
+This ensured it fits within the 300MB constraint while still providing effective monitoring.
+
+ Grafana
+1. Seamless integration with Prometheus
+
+Grafana was selected because it integrates easily with Prometheus as a data source.
+It allows quick creation of dashboards for metrics like request count, latency, and errors.
+This helps in visualizing system behavior in a clear and structured way.
+
+2. Lightweight usage approach
+
+Although Grafana can be resource-heavy, it was used in a minimal configuration.
+Only essential dashboards and features were enabled to reduce overhead.
+This ensured the visualization layer stayed within the overall memory budget.
 
 ---
 
