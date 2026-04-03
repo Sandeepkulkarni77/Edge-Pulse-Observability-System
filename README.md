@@ -183,7 +183,6 @@ The Python service exposes the following metrics:
 - `sensor_cpu_spike` – simulates CPU spike conditions
 - `sensor_processing_latency_seconds` – measures processing latency
 
-A Counter metric (sensor_requests_total) was used to track request volume and detect failures. A Gauge (sensor_cpu_spike) was used to simulate fluctuating system conditions. A Histogram (sensor_processing_latency_seconds) was used to measure request latency distribution. These metrics provide insights into system reliability, performance, and behavior under load.
 ---
 
 ### Improvement With One More Week
