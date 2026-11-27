@@ -3,6 +3,8 @@
 
 ## Architecture diagram 
 
+![Sensor Service Observability Architecture](./sensor-observability-architecture.gif)
+
 
 ## Step 1: Containerized the Sensor Service
 
