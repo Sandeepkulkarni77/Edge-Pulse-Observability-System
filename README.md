@@ -1,5 +1,9 @@
 # DevOps Observability Assignment
 
+
+## Architecture diagram 
+
+
 ## Step 1: Containerized the Sensor Service
 
 The provided Python sensor service was containerized using Docker.
