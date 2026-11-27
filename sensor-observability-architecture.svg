@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071827"/><stop offset="1" stop-color="#101a35"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132b42"/><stop offset="1" stop-color="#102238"/></linearGradient>
+  <linearGradient id="sensor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#153c5b"/><stop offset="1" stop-color="#102d48"/></linearGradient>
+  <linearGradient id="prom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#193f3b"/><stop offset="1" stop-color="#142f35"/></linearGradient>
+  <linearGradient id="graf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#332c58"/><stop offset="1" stop-color="#222744"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".32"/></filter>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#6685a6" stroke-opacity=".075" stroke-width="1"/></pattern>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#61c8e8"/></marker>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#62d7b2"/></marker>
+  <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b5a0ff"/></marker>
+  <style>
+    text { font-family: Inter, 'DejaVu Sans', Arial, sans-serif; }
+    .eyebrow { fill:#8fb6cd; font-size:17px; font-weight:700; letter-spacing:2.3px; }
+    .title { fill:#f2f7fc; font-size:39px; font-weight:750; }
+    .sub { fill:#a9c0d2; font-size:19px; }
+    .group-title { fill:#a6bfd0; font-size:16px; font-weight:700; letter-spacing:2px; }
+    .card-title { fill:#f4f8fc; font-size:25px; font-weight:700; }
+    .body { fill:#d7e4ee; font-size:18px; }
+    .muted { fill:#94afc3; font-size:15px; }
+    .small { fill:#aac0d0; font-size:14px; }
+    .pill { fill:#dbeaf4; font-size:15px; font-weight:650; }
+    .metric { fill:#d9eaf5; font-size:16px; font-weight:600; }
+    .budget-num { fill:#f4f8fc; font-size:23px; font-weight:750; }
+    .line-label { fill:#d7ecf5; font-size:14px; font-weight:700; }
+  </style>
+</defs>
+<!-- canvas -->
+<rect width="1800" height="1180" fill="url(#bg)"/>
+<rect width="1800" height="1180" fill="url(#grid)"/>
+<circle cx="1620" cy="95" r="175" fill="#285177" opacity=".09"/>
+<circle cx="115" cy="1090" r="210" fill="#1e806f" opacity=".055"/>
+
+<!-- header -->
+<rect x="72" y="58" width="390" height="36" rx="18" fill="#173e55" stroke="#2c718c"/>
+<circle cx="96" cy="76" r="6" fill="#5bd2c4"/>
+<text x="115" y="82" class="eyebrow" font-size="14">EDGE OBSERVABILITY  /  DOCKER COMPOSE</text>
+<text x="72" y="151" class="title">Sensor Service Observability Architecture</text>
+<text x="74" y="187" class="sub">Containerized Python workload · Prometheus metrics collection · Grafana dashboards</text>
+<path d="M72 211H1728" stroke="#36536b" stroke-width="1.5" opacity=".8"/>
+
+<!-- external client -->
+<g filter="url(#shadow)">
+  <rect x="68" y="438" width="220" height="188" rx="20" fill="url(#panel)" stroke="#397e9d" stroke-width="2"/>
+</g>
+<circle cx="108" cy="482" r="21" fill="#153e56" stroke="#65cce7" stroke-width="2"/>
+<circle cx="108" cy="476" r="7" fill="none" stroke="#8fe3f3" stroke-width="2"/>
+<path d="M95 494Q108 480 121 494" fill="none" stroke="#8fe3f3" stroke-width="2.5" stroke-linecap="round"/>
+<text x="142" y="480" class="card-title" font-size="21">Client</text>
+<text x="92" y="535" class="body" font-weight="650">API / Browser</text>
+<text x="92" y="567" class="muted">Sends sensor requests</text>
+<text x="92" y="594" class="muted">Views Grafana dashboards</text>
+
+<!-- docker compose boundary -->
+<rect x="330" y="238" width="1398" height="555" rx="26" fill="#0c1b2d" fill-opacity=".52" stroke="#42637c" stroke-width="2" stroke-dasharray="9 8"/>
+<rect x="360" y="219" width="330" height="38" rx="19" fill="#142e43" stroke="#42637c"/>
+<text x="382" y="244" class="group-title">DOCKER COMPOSE NETWORK</text>
+
+<!-- external client -> sensor request path -->
+<path d="M288 536H390" fill="none" stroke="#61c8e8" stroke-width="3" opacity=".45"/>
+<path d="M288 536H390" fill="none" stroke="#61c8e8" stroke-width="3.2" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowBlue)"/>
+<rect x="292" y="499" width="92" height="27" rx="13" fill="#133448" stroke="#397e9d"/>
+<text x="338" y="518" class="line-label" text-anchor="middle">GET /sensor</text>
+
+<!-- dashboard access route -->
+<path d="M260 438V292H1520V345" fill="none" stroke="#b5a0ff" stroke-width="2.5" opacity=".35"/>
+<path d="M260 438V292H1520V345" fill="none" stroke="#b5a0ff" stroke-width="2.8" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowPurple)"/>
+<rect x="1020" y="274" width="190" height="30" rx="15" fill="#29264c" stroke="#6c5db1"/>
+<text x="1115" y="294" class="line-label" text-anchor="middle">Dashboard access</text>
+
+<!-- sensor service card -->
+<g filter="url(#shadow)">
+ <rect x="390" y="345" width="400" height="360" rx="20" fill="url(#sensor)" stroke="#4388b1" stroke-width="2.2"/>
+</g>
+<rect x="390" y="345" width="400" height="67" rx="20" fill="#1b4969"/>
+<path d="M390 392V412H790V392" fill="#1b4969"/>
+<circle cx="426" cy="378" r="17" fill="#2a7196" stroke="#79d3ed" stroke-width="1.5"/>
+<path d="M419 378h14M426 371v14" stroke="#e4f8ff" stroke-width="2" stroke-linecap="round"/>
+<text x="456" y="386" class="card-title">sensor-service</text>
+<rect x="680" y="362" width="88" height="32" rx="16" fill="#245a79" stroke="#6fb6d3"/>
+<text x="724" y="384" class="pill" text-anchor="middle">80 MB</text>
+<text x="425" y="455" class="muted">CONTAINERIZED PYTHON APPLICATION</text>
+<rect x="425" y="477" width="330" height="70" rx="13" fill="#102a42" stroke="#376d8d"/>
+<text x="450" y="506" class="body" font-weight="700">Python Sensor Service</text>
+<text x="450" y="530" class="small">Simulated sensor workload</text>
+<text x="425" y="579" class="muted">EXPOSED HTTP ENDPOINTS</text>
+<rect x="425" y="597" width="151" height="75" rx="12" fill="#123d55" stroke="#4e9abc"/>
+<text x="446" y="628" class="body" font-weight="750">/sensor</text>
+<text x="446" y="652" class="small">Sensor response</text>
+<rect x="590" y="597" width="165" height="75" rx="12" fill="#123d55" stroke="#4e9abc"/>
+<text x="610" y="628" class="body" font-weight="750">/metrics</text>
+<text x="610" y="652" class="small">Prometheus metrics</text>
+
+<!-- prometheus card -->
+<g filter="url(#shadow)">
+ <rect x="940" y="345" width="300" height="360" rx="20" fill="url(#prom)" stroke="#429c83" stroke-width="2.2"/>
+</g>
+<rect x="940" y="345" width="300" height="67" rx="20" fill="#20574d"/>
+<path d="M940 392V412H1240V392" fill="#20574d"/>
+<circle cx="977" cy="378" r="17" fill="#2b806c" stroke="#7de0c3" stroke-width="1.5"/>
+<path d="M967 382L974 372L980 382L988 370" fill="none" stroke="#e5fff5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1007" y="386" class="card-title">Prometheus</text>
+<rect x="1130" y="362" width="88" height="32" rx="16" fill="#28695d" stroke="#76cdb1"/>
+<text x="1174" y="384" class="pill" text-anchor="middle">100 MB</text>
+<text x="975" y="455" class="muted">METRICS COLLECTION</text>
+<rect x="975" y="477" width="230" height="65" rx="12" fill="#123b39" stroke="#397e71"/>
+<text x="995" y="505" class="body" font-weight="700">Pull-based scraping</text>
+<text x="995" y="528" class="small">Scrapes /metrics endpoint</text>
+<rect x="975" y="561" width="230" height="91" rx="12" fill="#123b39" stroke="#397e71"/>
+<text x="995" y="591" class="small">TARGET</text>
+<text x="995" y="620" class="body" font-weight="650">sensor-service:8000</text>
+<text x="995" y="642" class="small">Path: /metrics</text>
+
+<!-- grafana card -->
+<g filter="url(#shadow)">
+ <rect x="1380" y="345" width="300" height="360" rx="20" fill="url(#graf)" stroke="#8975cb" stroke-width="2.2"/>
+</g>
+<rect x="1380" y="345" width="300" height="67" rx="20" fill="#443a70"/>
+<path d="M1380 392V412H1680V392" fill="#443a70"/>
+<circle cx="1417" cy="378" r="17" fill="#6657a5" stroke="#c0b1ff" stroke-width="1.5"/>
+<path d="M1408 385V376H1415V385M1419 385V369H1426V385" fill="none" stroke="#f0ebff" stroke-width="2" stroke-linecap="round"/>
+<text x="1447" y="386" class="card-title">Grafana</text>
+<rect x="1570" y="362" width="88" height="32" rx="16" fill="#5a4d91" stroke="#b6a6f2"/>
+<text x="1614" y="384" class="pill" text-anchor="middle">120 MB</text>
+<text x="1415" y="455" class="muted">VISUALIZATION LAYER</text>
+<rect x="1415" y="477" width="230" height="65" rx="12" fill="#2c2b51" stroke="#6b62a0"/>
+<text x="1435" y="505" class="body" font-weight="700">Prometheus data source</text>
+<text x="1435" y="528" class="small">Queries time-series data</text>
+<rect x="1415" y="561" width="230" height="91" rx="12" fill="#2c2b51" stroke="#6b62a0"/>
+<text x="1435" y="591" class="small">DASHBOARDS</text>
+<text x="1435" y="620" class="body" font-weight="650">Requests · CPU · Latency</text>
+<text x="1435" y="642" class="small">Visualizes service behavior</text>
+
+<!-- sensor <-> prometheus scrape flows -->
+<path d="M940 477H790" fill="none" stroke="#61c8e8" stroke-width="2.6" opacity=".42"/>
+<path d="M940 477H790" fill="none" stroke="#61c8e8" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowBlue)"/>
+<rect x="812" y="441" width="106" height="27" rx="13" fill="#133448" stroke="#397e9d"/>
+<text x="865" y="460" class="line-label" text-anchor="middle">GET /metrics</text>
+<path d="M790 555H940" fill="none" stroke="#62d7b2" stroke-width="2.6" opacity=".42"/>
+<path d="M790 555H940" fill="none" stroke="#62d7b2" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowGreen)"/>
+<rect x="815" y="566" width="100" height="27" rx="13" fill="#153c39" stroke="#3c8d76"/>
+<text x="865" y="585" class="line-label" text-anchor="middle">Samples</text>
+
+<!-- prometheus <-> grafana query flow -->
+<path d="M1380 477H1240" fill="none" stroke="#b5a0ff" stroke-width="2.6" opacity=".42"/>
+<path d="M1380 477H1240" fill="none" stroke="#b5a0ff" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowPurple)"/>
+<rect x="1251" y="441" width="118" height="27" rx="13" fill="#29264c" stroke="#7668b9"/>
+<text x="1310" y="460" class="line-label" text-anchor="middle">PromQL query</text>
+<path d="M1240 555H1380" fill="none" stroke="#62d7b2" stroke-width="2.6" opacity=".42"/>
+<path d="M1240 555H1380" fill="none" stroke="#62d7b2" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00" marker-end="url(#arrowGreen)"/>
+<rect x="1251" y="566" width="118" height="27" rx="13" fill="#153c39" stroke="#3c8d76"/>
+<text x="1310" y="585" class="line-label" text-anchor="middle">Query results</text>
+
+<!-- flow legend -->
+<g transform="translate(390 744)">
+ <path d="M0 0H48" stroke="#61c8e8" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00"/><text x="60" y="6" class="small">HTTP request / scrape</text>
+ <path d="M275 0H323" stroke="#62d7b2" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00"/><text x="335" y="6" class="small">Metrics / query data</text>
+ <path d="M560 0H608" stroke="#b5a0ff" stroke-width="3" stroke-dasharray="10 13" stroke-dashoffset="0.00"/><text x="620" y="6" class="small">Dashboard access / PromQL</text>
+</g>
+
+<!-- bottom metrics panel -->
+<g filter="url(#shadow)">
+ <rect x="68" y="850" width="920" height="260" rx="20" fill="url(#panel)" stroke="#3b6d88" stroke-width="1.8"/>
+ <rect x="1012" y="850" width="720" height="260" rx="20" fill="url(#panel)" stroke="#547d82" stroke-width="1.8"/>
+</g>
+<text x="102" y="895" class="group-title">EXPOSED CUSTOM METRICS</text>
+<text x="102" y="926" class="muted">The Python service makes these metrics available at /metrics</text>
+<rect x="102" y="952" width="850" height="42" rx="11" fill="#123449" stroke="#32637c"/>
+<circle cx="126" cy="973" r="6" fill="#61c8e8"/>
+<text x="147" y="979" class="metric">sensor_requests_total</text>
+<text x="480" y="979" class="small">Request volume</text>
+<rect x="102" y="1005" width="850" height="42" rx="11" fill="#123a37" stroke="#34796b"/>
+<circle cx="126" cy="1026" r="6" fill="#62d7b2"/>
+<text x="147" y="1032" class="metric">sensor_cpu_spike</text>
+<text x="480" y="1032" class="small">Simulated CPU spike condition</text>
+<rect x="102" y="1058" width="850" height="35" rx="10" fill="#29264c" stroke="#655aa0"/>
+<circle cx="126" cy="1075" r="6" fill="#b5a0ff"/>
+<text x="147" y="1081" class="metric" font-size="14">sensor_processing_latency_seconds</text>
+<text x="560" y="1081" class="small">Processing latency</text>
+
+<!-- memory budget -->
+<text x="1046" y="895" class="group-title">RESOURCE BUDGET  /  CONTAINER MEMORY LIMITS</text>
+<g>
+ <rect x="1048" y="927" width="195" height="70" rx="13" fill="#143650" stroke="#4386a7"/>
+ <text x="1067" y="954" class="small">SENSOR SERVICE</text><text x="1067" y="982" class="budget-num">80 MB</text>
+ <text x="1253" y="970" class="budget-num" fill="#9cb3c4">+</text>
+ <rect x="1282" y="927" width="195" height="70" rx="13" fill="#153d38" stroke="#438c78"/>
+ <text x="1301" y="954" class="small">PROMETHEUS</text><text x="1301" y="982" class="budget-num">100 MB</text>
+ <text x="1486" y="970" class="budget-num" fill="#9cb3c4">+</text>
+ <rect x="1514" y="927" width="185" height="70" rx="13" fill="#302b52" stroke="#786bb3"/>
+ <text x="1533" y="954" class="small">GRAFANA</text><text x="1533" y="982" class="budget-num">120 MB</text>
+</g>
+<path d="M1048 1013H1699" stroke="#486477" stroke-width="1.4"/>
+<text x="1048" y="1046" class="body" font-weight="700">80 + 100 + 120 = 300 MB total</text>
+<rect x="1458" y="1023" width="241" height="36" rx="18" fill="#174e46" stroke="#4ba88c"/>
+<text x="1578" y="1047" class="pill" text-anchor="middle">WITHIN 300 MB LIMIT</text>
+<text x="1048" y="1083" class="small">Optimized service logic · removed CPU loop / large temporary allocation · memory limits applied</text>
+
+<!-- footer -->
+<text x="72" y="1150" class="small">Dockerized sensor workload  ·  Prometheus pull-based monitoring  ·  Grafana visualization</text>
+<text x="1728" y="1150" class="small" text-anchor="end">README ARCHITECTURE</text>
+</svg>
